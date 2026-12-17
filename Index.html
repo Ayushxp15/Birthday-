@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Birthday Surprise</title>
+<style>
+:root{--pink:#ff8fb8;--deep:#9b5de5;--ink:#513b65}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--ink);background:radial-gradient(circle at top,#fff7fc,#f5eaff 55%,#ffe8f1);overflow-x:hidden}
+main{min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{width:min(680px,100%);padding:clamp(24px,6vw,48px);text-align:center;background:#ffffffd9;border:1px solid #fff;border-radius:28px;box-shadow:0 18px 60px #8e62aa22;backdrop-filter:blur(8px)}
+.eyebrow{font:700 12px/1.4 system-ui;letter-spacing:3px;text-transform:uppercase;color:#b36ab0}
+h1{font-size:clamp(2.1rem,8vw,4rem);line-height:1.05;margin:12px 0;color:#a34f91}
+p{font-size:1.08rem;line-height:1.7}
+button{border:0;border-radius:999px;padding:14px 25px;margin:8px;background:linear-gradient(110deg,#ff8fb8,#b78af5);color:white;font:700 15px system-ui;cursor:pointer;box-shadow:0 8px 20px #b56ab044}
+button:hover{transform:translateY(-2px)}
+button:focus-visible{outline:3px solid #7045a8;outline-offset:3px}
+.hidden{display:none}
+.balloons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:28px 0}
+.balloon{width:76px;height:96px;border-radius:50% 50% 46% 46%;position:relative;display:grid;place-items:center;color:white;font:700 22px system-ui;box-shadow:inset -8px -8px 0 #00000010;animation:float 2.4s ease-in-out infinite;cursor:pointer}
+.balloon:after{content:"";position:absolute;bottom:-12px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:13px solid currentColor}
+.balloon span{position:absolute;top:96px;width:1px;height:42px;background:#b99ab9}
+.balloon:nth-child(1){background:#ff8fb8;color:#ff8fb8}.balloon:nth-child(2){background:#a88bea;color:#a88bea}.balloon:nth-child(3){background:#ffc76b;color:#ffc76b}.balloon:nth-child(4){background:#7ccfc4;color:#7ccfc4}
+.balloon b{color:white}.balloon span{background:#b99ab9}
+@keyframes float{50%{transform:translateY(-10px)}}
+.note{background:#fff5fb;border:1px dashed #e8a5cf;border-radius:18px;padding:20px;margin:18px auto;max-width:520px}
+.gift{font-size:78px;cursor:pointer;display:inline-block;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+footer{font:12px system-ui;color:#a58ba9;margin-top:25px}
+.confetti{position:fixed;top:-15px;width:9px;height:13px;pointer-events:none;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.small{font:13px system-ui;color:#987ea0}
+</style>
+</head>
+<body>
+<main>
+<section class="card" id="welcome">
+ <div class="eyebrow">A tiny surprise, made just for you</div>
+ <h1>Hey, Smita! ✨</h1>
+ <p>Smita, someone has prepared a little something just for you.<br>Ready to discover it?</p>
+ <button onclick="startSurprise()">Let's begin 💗</button>
+ <button id="musicToggle" class="small" onclick="toggleMusic()" aria-pressed="false">♫ Play soft birthday music</button><footer>Made with a little bit of care and a lot of confetti</footer>
+</section>
+
+<section class="card hidden" id="balloonStep">
+ <div class="eyebrow">Surprise 1 of 3</div>
+ <h1>Pop the balloons! 🎈</h1>
+ <p>Tap each balloon to reveal a tiny birthday note.</p>
+ <div class="balloons">
+  <div class="balloon" onclick="pop(this,0)"><b>1</b><span></span></div>
+  <div class="balloon" onclick="pop(this,1)"><b>2</b><span></span></div>
+  <div class="balloon" onclick="pop(this,2)"><b>3</b><span></span></div>
+  <div class="balloon" onclick="pop(this,3)"><b>4</b><span></span></div>
+ </div>
+ <div class="note hidden" id="balloonNote" aria-live="polite"></div>
+ <p class="small" id="progress">4 balloons waiting…</p>
+ <button class="hidden" id="toGift" onclick="show('giftStep')">Next surprise →</button>
+</section>
+
+<section class="card hidden" id="giftStep">
+ <div class="eyebrow">Surprise 2 of 3</div>
+ <h1>A little gift for you 🎁</h1>
+ <p>Tap the gift to open it!</p>
+ <div class="gift" role="button" tabindex="0" onclick="openGift()" onkeydown="if(event.key==='Enter'||event.key===' ')openGift()">🎁</div>
+ <div class="note hidden" id="giftNote">Surprise! Your gift is a wish: may this year bring you lovely memories, new adventures and plenty of reasons to smile. 🌷</div>
+ <button class="hidden" id="toLetter" onclick="show('letterStep')">One last thing 💌</button>
+</section>
+
+<section class="card hidden" id="letterStep">
+ <div class="eyebrow">Surprise 3 of 3</div>
+ <h1>A little birthday letter 💌</h1>
+ <div class="note">
+  <p><b>Happiest Birthdayyyy!! 🎀💗</b></p>
+  <p>It's only been 20 days since we met, but I'm genuinely glad our paths crossed. Sometimes, unexpected people bring the sweetest little moments into our lives, and you're one of them!</p>
+  <p>I hope your birthday is filled with happiness, laughter, beautiful surprises and everything you've been wishing for. Never stop being your funny, sweet and crazy self. Keep smiling, keep shining and always stay amazing.</p>
+  <p>May this new chapter bring you countless beautiful memories, new adventures and all the happiness you deserve.</p>
+  <p><b>Enjoy your special dayyy! 🥳🌷✨</b></p>
+ </div>
+ <button onclick="celebrate()">Celebrate! 🎉</button>
+ <p class="small" id="ending"></p>
+ <footer>End of surprise · Have the loveliest birthday!</footer>
+</section>
+</main>
+<script>
+const messages=[
+ "You're genuinely one of the sweetest surprises I've had recently. 💗",
+ "I'm really glad our paths crossed. Here's to more silly conversations! 🌷",
+ "Stay funny, stay chaotic, and never lose your lovely vibe. 😂",
+ "You deserve a year full of happiness, good surprises and cake! ✨"
+];
+let popped=new Set();
+let audioCtx=null, musicTimer=null, musicOn=false, noteIndex=0;
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,587.33,493.88,587.33,659.25,523.25];
+function startSurprise(){show('balloonStep');if(!musicOn)toggleMusic()}
+function playNote(){
+ if(!audioCtx||!musicOn)return;
+ const now=audioCtx.currentTime, osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.value=melody[noteIndex%melody.length];
+ gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.055,now+0.04);gain.gain.exponentialRampToValueAtTime(0.0001,now+0.48);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+0.5);noteIndex++;
+}
+function toggleMusic(){
+ const btn=document.getElementById('musicToggle');
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ musicOn=!musicOn;
+ if(musicOn){playNote();musicTimer=setInterval(playNote,520);btn.textContent='♫ Pause soft birthday music';btn.setAttribute('aria-pressed','true')}
+ else{clearInterval(musicTimer);btn.textContent='♫ Play soft birthday music';btn.setAttribute('aria-pressed','false')}
+ }
+function show(id){document.querySelectorAll('.card').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);if(id==='balloonStep')confetti(14)}
+function pop(el,i){if(popped.has(i))return;popped.add(i);el.style.visibility='hidden';document.getElementById('balloonNote').textContent=messages[i];document.getElementById('balloonNote').classList.remove('hidden');document.getElementById('progress').textContent=(4-popped.size)+' balloons waiting…';if(popped.size===4){document.getElementById('progress').textContent='You popped them all! 💕';document.getElementById('toGift').classList.remove('hidden');confetti(24)}}
+function openGift(){document.querySelector('.gift').textContent='💝';document.getElementById('giftNote').classList.remove('hidden');document.getElementById('toLetter').classList.remove('hidden');confetti(30)}
+function celebrate(){confetti(90);document.getElementById('ending').textContent='Hope your day is as wonderful as you are! 💗'}
+function confetti(n){const colors=['#ff8fb8','#b78af5','#ffd166','#7ccfc4','#f4a6d7'];for(let i=0;i<n;i++){let e=document.createElement('i');e.className='confetti';e.style.left=Math.random()*100+'vw';e.style.background=colors[i%colors.length];e.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}}
+</script>
+</body>
+</html>
